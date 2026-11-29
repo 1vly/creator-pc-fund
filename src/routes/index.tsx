@@ -22,9 +22,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Help Me Build a Better YouTube PC" },
-      { name: "description", content: "Pool money toward a gaming PC for better YouTube videos — contributors get paid back over time." },
+      { name: "description", content: "Help pay off the PC loan so I can make better YouTube videos — contributors get paid back over time." },
       { property: "og:title", content: "Help Me Build a Better YouTube PC" },
-      { property: "og:description", content: "Pool money toward a gaming PC for better YouTube videos — contributors get paid back over time." },
+      { property: "og:description", content: "Help pay off the PC loan so I can make better YouTube videos — contributors get paid back over time." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -158,7 +158,7 @@ function Index() {
             <h1 className="fade-up mt-3 text-4xl font-bold tracking-tight sm:text-6xl">Let’s get to the point.</h1>
             <p className="fade-up-1 mt-5 text-lg leading-relaxed text-muted-foreground">
               I needed a better PC so I can make better videos for YouTube and finally get monetized. 
-              The PC has been purchased on a loan — any money contributed still helps pay it off faster.
+              The PC has already been purchased on a loan. Helping pay off the loan is just as valuable as contributing toward the PC itself.
             </p>
             <ol className="fade-up-2 mt-8 space-y-3 text-sm">
               {["Help pay off the PC loan", "I record & upload better videos", "Everyone who helped gets paid back over time"].map((t, i) => (
@@ -171,7 +171,7 @@ function Index() {
           </section>
 
           <section id="pc" className="card-soft fade-up-2 scroll-mt-24 p-6 sm:p-10" style={{ boxShadow: "var(--glow)" }}>
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">#1 Priority — already purchased</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">#1 Priority</p>
             <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="text-2xl font-bold sm:text-3xl">CyberPowerPC Gamer Xtreme</h2>
               <span className="text-3xl font-bold text-primary">On Loan</span>
@@ -192,8 +192,7 @@ function Index() {
 
             <div className="mt-6 rounded-2xl border border-border bg-secondary/40 p-4 text-sm leading-relaxed text-muted-foreground">
               <span className="font-semibold text-foreground">Important: </span>
-              The PC was bought on a loan. Any money you contribute still helps pay it off faster. 
-              Everyone who helps will still be paid back over time as the channel grows.
+              The PC was bought on a loan. Helping pay it off is just as meaningful as contributing toward the PC before it was purchased. Everyone who helps will still be paid back over time.
             </div>
           </section>
         </div>
@@ -202,7 +201,7 @@ function Index() {
 
         <section aria-label="Ways to help" className="fade-up mt-12 grid gap-3 sm:grid-cols-3">
           {[
-            { n: "1", t: "Help pay off the loan", d: "Any amount helps", href: "#pc", primary: true },
+            { n: "1", t: "Help pay off the loan", d: "Just as valuable as before", href: "#pc", primary: true },
             { n: "2", t: "Monitor", d: "Already acquired", href: "#needed" },
             { n: "3", t: "Peripherals", d: "Already acquired", href: "#extras" },
           ].map((o) => (
@@ -220,7 +219,7 @@ function Index() {
         <Payback />
 
         <section id="needed" className="fade-up mt-24 scroll-mt-24">
-          <SectionHead eyebrow="Step 2 · Highly needed" title="The monitor" sub="Already acquired." />
+          <SectionHead eyebrow="Step 2" title="The monitor" sub="Already acquired." />
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <Gift id="gift-monitor" label="Recommended" name="Recommended monitor" href={MON} store="Amazon" needed acquired />
             <Gift label="Budget pick" name="Cheaper monitor" href={MON_CHEAP} store="Amazon" note="It is cheaper, but not as easy on my eyes." unavailable />
@@ -228,7 +227,7 @@ function Index() {
         </section>
 
         <section id="extras" className="fade-up mt-24 scroll-mt-24">
-          <SectionHead eyebrow="Step 3 · Smaller extras" title="Peripherals" />
+          <SectionHead eyebrow="Step 3" title="Peripherals" />
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <Gift id="gift-mouse" label="Mouse" name="Logitech LIGHTSPEED Wireless Gaming Mouse" href={MOUSE} store="Amazon" price="$30" acquired />
             <Gift id="gift-keyboard" label="Keyboard" name="SteelSeries Apex 3 TKL RGB" href={KB} store="Walmart" acquired />
@@ -241,8 +240,8 @@ function Index() {
 
         <section id="gifts" className="fade-up mt-24 scroll-mt-20">
           <Warn strong>
-            <p className="font-semibold text-foreground">The PC was bought on a loan.</p>
-            <p className="mt-1">Any contribution still helps pay it off faster. Gift cards are appreciated, but money toward the loan helps the most.</p>
+            <p className="font-semibold text-foreground">Helping pay off the loan is still the most useful thing.</p>
+            <p className="mt-1">Gift cards are appreciated, but money toward the loan helps the most.</p>
           </Warn>
           <div className="mt-10 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
             <h2 className="text-2xl font-bold sm:text-3xl">Want to help with something smaller?</h2>
@@ -288,7 +287,7 @@ function Index() {
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">PC Loan</p>
           <p className="mt-2 text-lg font-bold">The PC is already purchased.</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            It was bought on a loan. Any money contributed still helps pay it off faster.
+            It was bought on a loan. Helping pay it off is still just as valuable.
           </p>
           <Button asChild className="mt-4 w-full">
             <a href="#pc">Back to the PC <ArrowUp aria-hidden="true" /></a>
@@ -392,7 +391,7 @@ function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; 
 }
 
 const PAYBACK_STEPS = [
-  { t: "You help with the loan", d: "Any amount you contribute goes toward paying off the PC faster." },
+  { t: "You help with the loan", d: "Any amount you contribute goes toward paying off the PC. It’s just as valuable as contributing before it was purchased." },
   { t: "I start creating", d: "The PC lets me record, stream, and edit better videos consistently." },
   { t: "Paybacks start early", d: "I begin paying people back in small amounts over time — even before I’m fully monetized." },
   { t: "It grows with the channel", d: "As the channel earns more, paybacks get bigger and faster until everyone is covered." },
@@ -403,8 +402,8 @@ function Payback() {
     <section id="payback" className="fade-up mt-24 scroll-mt-24">
       <SectionHead 
         eyebrow="How you get paid back" 
-        title="Helping isn’t just a gift." 
-        sub="The PC was bought on a loan. Any money contributed still helps pay it off, and everyone who helps will be paid back over time as the channel grows." 
+        title="Helping still matters." 
+        sub="Even though the PC is already purchased, money toward the loan is just as valuable. Everyone who contributes will still be paid back as the channel grows." 
       />
       <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PAYBACK_STEPS.map((s, i) => (
