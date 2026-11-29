@@ -35,10 +35,46 @@ export const Route = createFileRoute("/")({
 type Part = { id: string; name: string; desc: string; price: string; href: string; store: string; anchor: string; acquired?: boolean };
 
 const PARTS: Part[] = [
-  { id: "pc", name: "HZG M500 Gaming PC", desc: "Ryzen 5 5600 + RX 7600 — records and streams cleanly. The main goal.", price: "$869", href: NEWEGG, store: "Newegg", anchor: "#pc", acquired: true },
-  { id: "monitor", name: "Monitor", desc: "A clearer, more comfortable screen for long editing sessions.", price: "$100 – $200", href: MON, store: "Amazon", anchor: "#gift-monitor" },
-  { id: "keyboard", name: "SteelSeries Apex 3 TKL", desc: "Tenkeyless RGB gaming keyboard — water and dust resistant.", price: "$70 – $140", href: KB, store: "Walmart", anchor: "#gift-keyboard", acquired: true },
-  { id: "mouse", name: "Logitech LIGHTSPEED Mouse", desc: "Low-latency wireless gaming mouse with long battery life.", price: "$30", href: MOUSE, store: "Amazon", anchor: "#gift-mouse", acquired: true },
+  { 
+    id: "pc", 
+    name: "CyberPowerPC Gamer Xtreme", 
+    desc: "Core Ultra 5 225F + RTX 5060 8GB + 32GB DDR5 — excellent for high FPS gaming and streaming.", 
+    price: "Bought on a loan", 
+    href: NEWEGG, 
+    store: "Costco", 
+    anchor: "#pc", 
+    acquired: true 
+  },
+  { 
+    id: "monitor", 
+    name: "Monitor", 
+    desc: "A clearer, more comfortable screen for long editing sessions.", 
+    price: "$100 – $200", 
+    href: MON, 
+    store: "Amazon", 
+    anchor: "#gift-monitor", 
+    acquired: true 
+  },
+  { 
+    id: "keyboard", 
+    name: "SteelSeries Apex 3 TKL", 
+    desc: "Tenkeyless RGB gaming keyboard — water and dust resistant.", 
+    price: "$70 – $140", 
+    href: KB, 
+    store: "Walmart", 
+    anchor: "#gift-keyboard", 
+    acquired: true 
+  },
+  { 
+    id: "mouse", 
+    name: "Logitech LIGHTSPEED Mouse", 
+    desc: "Low-latency wireless gaming mouse with long battery life.", 
+    price: "$30", 
+    href: MOUSE, 
+    store: "Amazon", 
+    anchor: "#gift-mouse", 
+    acquired: true 
+  },
 ];
 
 type Amount = { label: string; href: string; store: string };
@@ -111,7 +147,7 @@ function Index() {
             <a href="#needed" className="hidden hover:text-foreground sm:inline">Monitor</a>
             <a href="#ask" className="hidden hover:text-foreground sm:inline">Ask</a>
             <a href="#gifts" className="hidden hover:text-foreground sm:inline">Gifts</a>
-            <a href="#pc" className="btn-primary px-3 py-1.5 text-xs">Fund the PC</a>
+            <a href="#pc" className="btn-primary px-3 py-1.5 text-xs">Help with the Loan</a>
           </div>
         </nav>
       </header>
@@ -121,11 +157,11 @@ function Index() {
             <p className="fade-up text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">YouTube PC Fund</p>
             <h1 className="fade-up mt-3 text-4xl font-bold tracking-tight sm:text-6xl">Let’s get to the point.</h1>
             <p className="fade-up-1 mt-5 text-lg leading-relaxed text-muted-foreground">
-              I need a better PC so I can make better videos for YouTube and finally get monetized. Anyone who helps
-              pool money toward this PC will receive money back over time — even before I get fully monetized.
+              I needed a better PC so I can make better videos for YouTube and finally get monetized. 
+              The PC has been purchased on a loan — any money contributed still helps pay it off faster.
             </p>
             <ol className="fade-up-2 mt-8 space-y-3 text-sm">
-              {["Pool money toward the PC", "I record & upload better videos", "Everyone who pooled gets paid back over time"].map((t, i) => (
+              {["Help pay off the PC loan", "I record & upload better videos", "Everyone who helped gets paid back over time"].map((t, i) => (
                 <li key={t} className="flex items-center gap-3">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-xs font-bold">{i + 1}</span>
                   <span className="text-muted-foreground">{t}</span>
@@ -135,42 +171,29 @@ function Index() {
           </section>
 
           <section id="pc" className="card-soft fade-up-2 scroll-mt-24 p-6 sm:p-10" style={{ boxShadow: "var(--glow)" }}>
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">#1 Priority — the main goal</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">#1 Priority — already purchased</p>
             <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="text-2xl font-bold sm:text-3xl">HZG M500 Gaming PC</h2>
-              <span className="text-3xl font-bold text-primary">$809</span>
+              <h2 className="text-2xl font-bold sm:text-3xl">CyberPowerPC Gamer Xtreme</h2>
+              <span className="text-3xl font-bold text-primary">On Loan</span>
             </div>
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {["Ryzen 5 5600", "RX 6600 8GB", "16GB RAM", "1TB SSD", "Windows 11", "Wi‑Fi 6"].map((s) => (
+              {["Core Ultra 5 225F", "RTX 5060 8GB", "32GB DDR5", "1TB SSD", "Windows 11", "Wi‑Fi 6"].map((s) => (
                 <li key={s} className="rounded-xl border border-border bg-secondary/40 backdrop-blur px-4 py-3 text-sm font-medium">{s}</li>
               ))}
             </ul>
 
-            {/* Already acquired instead of buy button */}
             <div className="mt-8 rounded-lg border border-border px-6 py-4 text-center text-lg font-semibold text-muted-foreground">
-              Already acquired ✓
+              Purchased on a loan ✓
             </div>
 
             <p className="mt-4 text-sm text-muted-foreground">
-              This is the one I need most. It will let me record and stream cleanly so I can start earning and pay people back.
+              This is the PC I ended up getting. It’s excellent for high FPS competitive gaming and streaming.
             </p>
+
             <div className="mt-6 rounded-2xl border border-border bg-secondary/40 p-4 text-sm leading-relaxed text-muted-foreground">
-              <span className="font-semibold text-foreground">Real talk: </span>
-              one person isn’t going to buy this for me. This is meant to be pooled — a few people putting their money
-              together to get it. Everyone who is part of pooling gets money back over time, even before I’m fully monetized.
-            </div>
-            <div className="mt-8 border-t border-border pt-6">
-              <h3 className="flex items-center gap-2 text-base font-semibold"><Users className="size-4" aria-hidden="true" />One goal. Shared together.</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">The $809 goal gets smaller when more people chip in.</p>
-              <div className="mt-4 divide-y divide-border">
-                {POOLING_EXAMPLES.map(({ people, amount }) => (
-                  <a key={people} href={NEWEGG} target="_blank" rel="noopener noreferrer" aria-label={`${people} people at $${amount.toFixed(2)} each — view the PC on Newegg`} className="group flex items-center justify-between gap-3 py-3 text-sm transition-colors hover:text-primary">
-                    <span className="text-muted-foreground">{people} people</span>
-                    <span><strong className="text-lg font-semibold">${amount.toFixed(2)}</strong><span className="ml-1 text-muted-foreground">each</span><span className="ml-3" aria-hidden="true">↗</span></span>
-                  </a>
-                ))}
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Examples only, not money already raised. Shares are rounded up to the nearest cent; any amount toward the PC helps.</p>
+              <span className="font-semibold text-foreground">Important: </span>
+              The PC was bought on a loan. Any money you contribute still helps pay it off faster. 
+              Everyone who helps will still be paid back over time as the channel grows.
             </div>
           </section>
         </div>
@@ -179,9 +202,9 @@ function Index() {
 
         <section aria-label="Ways to help" className="fade-up mt-12 grid gap-3 sm:grid-cols-3">
           {[
-            { n: "1", t: "Chip in toward the PC", d: "$809 goal · gets you paid back", href: "#pc", primary: true },
-            { n: "2", t: "Get the monitor", d: "Highly needed · $100 – $200", href: "#needed" },
-            { n: "3", t: "Smaller extras", d: "Mouse $30 · gift cards", href: "#extras" },
+            { n: "1", t: "Help pay off the loan", d: "Any amount helps", href: "#pc", primary: true },
+            { n: "2", t: "Monitor", d: "Already acquired", href: "#needed" },
+            { n: "3", t: "Peripherals", d: "Already acquired", href: "#extras" },
           ].map((o) => (
             <a key={o.n} href={o.href} className={`card-soft group flex items-center gap-4 p-5 transition-transform hover:-translate-y-0.5 ${o.primary ? "border-primary/40" : ""}`} style={o.primary ? { boxShadow: "var(--glow)" } : undefined}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${o.primary ? "bg-primary text-primary-foreground" : "border border-border"}`}>{o.n}</span>
@@ -197,9 +220,9 @@ function Index() {
         <Payback />
 
         <section id="needed" className="fade-up mt-24 scroll-mt-24">
-          <SectionHead eyebrow="Step 2 · Highly needed" title="The monitor" sub="After the PC, this matters most." />
+          <SectionHead eyebrow="Step 2 · Highly needed" title="The monitor" sub="Already acquired." />
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <Gift id="gift-monitor" label="Recommended" name="Recommended monitor" href={MON} store="Amazon" needed />
+            <Gift id="gift-monitor" label="Recommended" name="Recommended monitor" href={MON} store="Amazon" needed acquired />
             <Gift label="Budget pick" name="Cheaper monitor" href={MON_CHEAP} store="Amazon" note="It is cheaper, but not as easy on my eyes." unavailable />
           </div>
         </section>
@@ -218,8 +241,8 @@ function Index() {
 
         <section id="gifts" className="fade-up mt-24 scroll-mt-20">
           <Warn strong>
-            <p className="font-semibold text-foreground">Before you scroll further — the PC is what really matters.</p>
-            <p className="mt-1">Gift cards are appreciated, but they don’t help me make better videos. If you can, put money toward the <a href="#pc" className="underline underline-offset-2 text-foreground">PC pool</a> instead.</p>
+            <p className="font-semibold text-foreground">The PC was bought on a loan.</p>
+            <p className="mt-1">Any contribution still helps pay it off faster. Gift cards are appreciated, but money toward the loan helps the most.</p>
           </Warn>
           <div className="mt-10 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
             <h2 className="text-2xl font-bold sm:text-3xl">Want to help with something smaller?</h2>
@@ -241,16 +264,13 @@ function Index() {
               </div>
             ))}
           </div>
-          <div className="mt-8"><Warn strong>
-            <p className="font-semibold text-foreground">Last reminder: the PC is the whole point.</p>
-            <p className="mt-1">Everyone who helps pool toward it gets money back over time. <a href="#pc" className="underline underline-offset-2 text-foreground">Go back to the PC ↑</a></p>
-          </Warn></div>
         </section>
 
         <footer className="mt-24 border-t border-border pt-8 text-center text-sm text-muted-foreground">
           Thank you for reading — every bit of help counts.
         </footer>
       </main>
+
       {showReminder && !reminderDismissed && (
         <aside
           aria-label="PC goal reminder"
@@ -265,10 +285,10 @@ function Index() {
           >
             <X className="size-4" aria-hidden="true" />
           </button>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">#1 Priority</p>
-          <p className="mt-2 text-lg font-bold">Don’t forget — the PC is the goal.</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">PC Loan</p>
+          <p className="mt-2 text-lg font-bold">The PC is already purchased.</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            $809, pooled together — everyone who chips in gets money back over time. Everything else can wait.
+            It was bought on a loan. Any money contributed still helps pay it off faster.
           </p>
           <Button asChild className="mt-4 w-full">
             <a href="#pc">Back to the PC <ArrowUp aria-hidden="true" /></a>
@@ -323,7 +343,7 @@ function Diagram() {
       <div className="mt-8 grid items-center gap-6 md:grid-cols-[1fr_320px]">
         <svg viewBox="0 0 520 340" className="mx-auto w-full max-w-xl">
           <line x1="10" y1="300" x2="510" y2="300" className="stroke-border" strokeWidth="2" />
-          <g {...bind("monitor")}>
+          <g {...bind("monitor", true)}>
             <rect x="110" y="30" width="250" height="150" rx="10" />
             <rect x="222" y="180" width="26" height="50" rx="3" />
             <rect x="180" y="228" width="110" height="10" rx="4" />
@@ -346,7 +366,9 @@ function Diagram() {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{part.desc}</p>
           {!part.acquired && <p className="mt-4 text-sm"><span className="text-muted-foreground">Price: </span><span className="font-semibold">{part.price}</span></p>}
           {part.acquired ? (
-            <div className="mt-5 rounded-lg border border-border px-4 py-2.5 text-center text-sm font-semibold text-muted-foreground">Already acquired ✓</div>
+            <div className="mt-5 rounded-lg border border-border px-4 py-2.5 text-center text-sm font-semibold text-muted-foreground">
+              {part.id === "pc" ? "Purchased on a loan ✓" : "Already acquired ✓"}
+            </div>
           ) : (
             <a href={part.href} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5 w-full px-4 py-2.5 text-sm">
               Buy on {part.store} →
@@ -370,7 +392,7 @@ function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; 
 }
 
 const PAYBACK_STEPS = [
-  { t: "You chip in", d: "Put any amount toward the $869 PC. I keep a record of who pooled and how much." },
+  { t: "You help with the loan", d: "Any amount you contribute goes toward paying off the PC faster." },
   { t: "I start creating", d: "The PC lets me record, stream, and edit better videos consistently." },
   { t: "Paybacks start early", d: "I begin paying people back in small amounts over time — even before I’m fully monetized." },
   { t: "It grows with the channel", d: "As the channel earns more, paybacks get bigger and faster until everyone is covered." },
@@ -379,7 +401,11 @@ const PAYBACK_STEPS = [
 function Payback() {
   return (
     <section id="payback" className="fade-up mt-24 scroll-mt-24">
-      <SectionHead eyebrow="How you get paid back" title="Helping with the PC isn’t just a gift." sub="It’s a shared bet on the channel. The PC is what makes the videos — and the videos are what pay everyone back." />
+      <SectionHead 
+        eyebrow="How you get paid back" 
+        title="Helping isn’t just a gift." 
+        sub="The PC was bought on a loan. Any money contributed still helps pay it off, and everyone who helps will be paid back over time as the channel grows." 
+      />
       <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PAYBACK_STEPS.map((s, i) => (
           <li key={s.t} className="card-soft p-6">
@@ -389,12 +415,12 @@ function Payback() {
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-xs text-muted-foreground">Gift cards and peripherals are appreciated, but only money toward the PC is part of the payback pool.</p>
+      <p className="mt-4 text-xs text-muted-foreground">Gift cards are appreciated, but money toward the loan helps the most.</p>
     </section>
   );
 }
 
-const SUGGESTED = ["Is the RX 7600 good for recording?", "Why does 16GB RAM matter for editing?", "Can this PC stream and record at once?"];
+const SUGGESTED = ["Is the RTX 5060 good for streaming?", "Why does 32GB RAM matter for editing?", "Can this PC stream and record at once?"];
 
 function AskPc() {
   const [q, setQ] = useState("");
@@ -435,7 +461,7 @@ function AskPc() {
           ))}
         </div>
         <form className="mt-4 flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
-          <Textarea value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} rows={2} placeholder="e.g. Will this handle 1080p editing?" aria-label="Your question about the PC"
+          <Textarea value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} rows={2} placeholder="e.g. Will this handle 1440p streaming?" aria-label="Your question about the PC"
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q); } }} className="min-h-12 resize-none" />
           {busy ? (
             <Button type="button" size="icon" variant="secondary" aria-label="Stop" onClick={() => ctrl.current?.abort()}><Square /></Button>
@@ -537,7 +563,7 @@ function BudgetHelper() {
             {answer && !busy && <a href="#pc" className="btn-ghost mt-4 px-4 py-2 text-sm">See the PC ↑</a>}
           </div>
         )}
-        <p className="mt-5 text-xs text-muted-foreground">Suggestions only — AI can be wrong. Only money toward the PC counts for payback.</p>
+        <p className="mt-5 text-xs text-muted-foreground">Suggestions only — AI can be wrong. Only money toward the loan counts for payback.</p>
       </form>
     </section>
   );
