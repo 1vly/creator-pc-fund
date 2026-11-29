@@ -35,10 +35,10 @@ export const Route = createFileRoute("/")({
 type Part = { id: string; name: string; desc: string; price: string; href: string; store: string; anchor: string; acquired?: boolean };
 
 const PARTS: Part[] = [
-  { id: "pc", name: "HZG M500 Gaming PC", desc: "Ryzen 5 5600 + RX 7600 — records and streams cleanly. The main goal.", price: "$869", href: NEWEGG, store: "Newegg", anchor: "#pc" },
+  { id: "pc", name: "HZG M500 Gaming PC", desc: "Ryzen 5 5600 + RX 7600 — records and streams cleanly. The main goal.", price: "$869", href: NEWEGG, store: "Newegg", anchor: "#pc", acquired: true },
   { id: "monitor", name: "Monitor", desc: "A clearer, more comfortable screen for long editing sessions.", price: "$100 – $200", href: MON, store: "Amazon", anchor: "#gift-monitor" },
   { id: "keyboard", name: "SteelSeries Apex 3 TKL", desc: "Tenkeyless RGB gaming keyboard — water and dust resistant.", price: "$70 – $140", href: KB, store: "Walmart", anchor: "#gift-keyboard", acquired: true },
-  { id: "mouse", name: "Logitech LIGHTSPEED Mouse", desc: "Low-latency wireless gaming mouse with long battery life.", price: "$30", href: MOUSE, store: "Amazon", anchor: "#gift-mouse" },
+  { id: "mouse", name: "Logitech LIGHTSPEED Mouse", desc: "Low-latency wireless gaming mouse with long battery life.", price: "$30", href: MOUSE, store: "Amazon", anchor: "#gift-mouse", acquired: true },
 ];
 
 type Amount = { label: string; href: string; store: string };
@@ -110,7 +110,7 @@ function Index() {
             <a href="#payback" className="hidden hover:text-foreground sm:inline">Payback</a>
             <a href="#needed" className="hidden hover:text-foreground sm:inline">Monitor</a>
             <a href="#ask" className="hidden hover:text-foreground sm:inline">Ask</a>
-                        <a href="#gifts" className="hidden hover:text-foreground sm:inline">Gifts</a>
+            <a href="#gifts" className="hidden hover:text-foreground sm:inline">Gifts</a>
             <a href="#pc" className="btn-primary px-3 py-1.5 text-xs">Fund the PC</a>
           </div>
         </nav>
@@ -145,9 +145,12 @@ function Index() {
                 <li key={s} className="rounded-xl border border-border bg-secondary/40 backdrop-blur px-4 py-3 text-sm font-medium">{s}</li>
               ))}
             </ul>
-            <a href={NEWEGG} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8 w-full px-6 py-4 text-lg">
-              View & Buy on Newegg →
-            </a>
+
+            {/* Already acquired instead of buy button */}
+            <div className="mt-8 rounded-lg border border-border px-6 py-4 text-center text-lg font-semibold text-muted-foreground">
+              Already acquired ✓
+            </div>
+
             <p className="mt-4 text-sm text-muted-foreground">
               This is the one I need most. It will let me record and stream cleanly so I can start earning and pay people back.
             </p>
@@ -204,7 +207,7 @@ function Index() {
         <section id="extras" className="fade-up mt-24 scroll-mt-24">
           <SectionHead eyebrow="Step 3 · Smaller extras" title="Peripherals" />
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <Gift id="gift-mouse" label="Mouse" name="Logitech LIGHTSPEED Wireless Gaming Mouse" href={MOUSE} store="Amazon" price="$30" />
+            <Gift id="gift-mouse" label="Mouse" name="Logitech LIGHTSPEED Wireless Gaming Mouse" href={MOUSE} store="Amazon" price="$30" acquired />
             <Gift id="gift-keyboard" label="Keyboard" name="SteelSeries Apex 3 TKL RGB" href={KB} store="Walmart" acquired />
           </div>
         </section>
@@ -235,7 +238,7 @@ function Index() {
                     </a>
                   ))}
                 </div>
-                              </div>
+              </div>
             ))}
           </div>
           <div className="mt-8"><Warn strong>
@@ -325,7 +328,7 @@ function Diagram() {
             <rect x="222" y="180" width="26" height="50" rx="3" />
             <rect x="180" y="228" width="110" height="10" rx="4" />
           </g>
-          <g {...bind("pc")}>
+          <g {...bind("pc", true)}>
             <rect x="400" y="100" width="100" height="200" rx="10" />
             <circle cx="450" cy="150" r="22" className="fill-none" />
             <circle cx="450" cy="210" r="22" className="fill-none" />
@@ -334,7 +337,7 @@ function Diagram() {
             <rect x="100" y="255" width="230" height="38" rx="6" />
             <text x="215" y="279" textAnchor="middle" className="fill-muted-foreground text-[11px] font-semibold">Already acquired</text>
           </g>
-          <g {...bind("mouse")}>
+          <g {...bind("mouse", true)}>
             <rect x="345" y="255" width="30" height="42" rx="15" />
           </g>
         </svg>
