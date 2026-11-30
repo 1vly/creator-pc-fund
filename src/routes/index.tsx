@@ -20,10 +20,10 @@ const ROBLOX = "https://www.roblox.com/giftcards";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Help Me With My YouTube PC" },
-      { name: "description", content: "The PC is already purchased on a loan. Any help toward paying it off is appreciated." },
-      { property: "og:title", content: "Help Me With My YouTube PC" },
-      { property: "og:description", content: "The PC is already purchased on a loan. Any help toward paying it off is appreciated." },
+      { title: "Help Me With My YouTube Setup" },
+      { name: "description", content: "Gift cards and help with the PC loan are both appreciated." },
+      { property: "og:title", content: "Help Me With My YouTube Setup" },
+      { property: "og:description", content: "Gift cards and help with the PC loan are both appreciated." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -101,22 +101,13 @@ const GIFTCARDS: { id: string; name: string; store: string; href: string; amount
   },
 ];
 
-function Warn({ children, strong }: { children: React.ReactNode; strong?: boolean }) {
-  return (
-    <div role="note" className={`warn ${strong ? "warn-strong" : ""} flex items-start gap-3 p-4 text-sm leading-relaxed`}>
-      <span aria-hidden className="mt-0.5 text-base">⚠</span>
-      <div>{children}</div>
-    </div>
-  );
-}
-
 function Index() {
-  const pcEnd = useRef<HTMLDivElement>(null);
+  const giftsEnd = useRef<HTMLDivElement>(null);
   const [showReminder, setShowReminder] = useState(false);
   const [reminderDismissed, setReminderDismissed] = useState(false);
 
   useEffect(() => {
-    const marker = pcEnd.current;
+    const marker = giftsEnd.current;
     if (!marker) return;
     let frame = 0;
     const update = () => {
@@ -142,71 +133,66 @@ function Index() {
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 text-sm">
           <span className="font-display font-bold tracking-tight">PC Fund</span>
           <div className="flex items-center gap-4 text-muted-foreground">
-            <a href="#gifts" className="hidden hover:text-foreground sm:inline">Gift Cards</a>
+            <a href="#pc" className="hidden hover:text-foreground sm:inline">PC Loan</a>
             <a href="#ask" className="hidden hover:text-foreground sm:inline">Ask</a>
-            <a href="#pc" className="btn-primary px-3 py-1.5 text-xs">Help with the Loan</a>
+            <a href="#gifts" className="btn-primary px-3 py-1.5 text-xs">Gift Cards</a>
           </div>
         </nav>
       </header>
 
       <main className="mx-auto max-w-6xl px-5 pt-10 pb-32 sm:pt-16 sm:pb-36">
+        
+        {/* Hero */}
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-12">
           <section className="lg:sticky lg:top-24">
-            <p className="fade-up text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">YouTube PC Fund</p>
+            <p className="fade-up text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">YouTube Setup</p>
             <h1 className="fade-up mt-3 text-4xl font-bold tracking-tight sm:text-6xl">Let’s get to the point.</h1>
             <p className="fade-up-1 mt-5 text-lg leading-relaxed text-muted-foreground">
-              I needed a better PC so I can make better videos for YouTube and finally get monetized. 
-              The PC has already been purchased on a loan. Any help toward paying it off is genuinely appreciated.
+              The PC is already purchased on a loan. Right now the most helpful things are 
+              <strong className="text-foreground"> gift cards</strong> and any help toward the loan.
             </p>
-            <ol className="fade-up-2 mt-8 space-y-3 text-sm">
-              {[
-                "Help pay off the PC loan",
-                "I record & upload better videos",
-                "The channel grows from here"
-              ].map((t, i) => (
-                <li key={t} className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-xs font-bold">{i + 1}</span>
-                  <span className="text-muted-foreground">{t}</span>
-                </li>
-              ))}
-            </ol>
           </section>
 
-          <section id="pc" className="card-soft fade-up-2 scroll-mt-24 p-6 sm:p-10" style={{ boxShadow: "var(--glow)" }}>
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">#1 Priority</p>
-            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="text-2xl font-bold sm:text-3xl">CyberPowerPC Gamer Xtreme</h2>
-              <span className="text-3xl font-bold text-primary">On Loan</span>
-            </div>
-            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {["Core Ultra 5 225F", "RTX 5060 8GB", "32GB DDR5", "1TB SSD", "Windows 11", "Wi‑Fi 6"].map((s) => (
-                <li key={s} className="rounded-xl border border-border bg-secondary/40 backdrop-blur px-4 py-3 text-sm font-medium">{s}</li>
-              ))}
-            </ul>
-
-            <div className="mt-8 rounded-lg border border-border px-6 py-4 text-center text-lg font-semibold text-muted-foreground">
-              Purchased on a loan ✓
-            </div>
-
-            <p className="mt-4 text-sm text-muted-foreground">
-              This is the PC I ended up getting. It’s excellent for high FPS competitive gaming and streaming.
+          {/* Gift Cards - Main focus */}
+          <section id="gifts" className="card-soft fade-up-2 scroll-mt-24 p-6 sm:p-10" style={{ boxShadow: "var(--glow)" }}>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">#1 Most Wanted</p>
+            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">Gift Cards</h2>
+            <p className="mt-3 text-muted-foreground">
+              These are currently the most useful things you can send.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-border bg-secondary/40 p-4 text-sm leading-relaxed text-muted-foreground">
-              <span className="font-semibold text-foreground">Important: </span>
-              The PC was bought on a loan. Helping pay it off is just as meaningful as contributing toward the PC before it was purchased. Any amount helps.
+            <div className="mt-8 space-y-6">
+              {GIFTCARDS.map((c) => (
+                <div key={c.id} className="rounded-2xl border border-border bg-secondary/40 p-5">
+                  <h3 className="text-lg font-semibold">{c.name}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">Digital · instant delivery</p>
+                  <div className="mt-4 grid gap-2" style={{ gridTemplateColumns: `repeat(${c.amounts.length}, minmax(0, 1fr))` }}>
+                    {c.amounts.map((a) => (
+                      <a 
+                        key={a.label + a.store} 
+                        href={a.href} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="btn-primary flex flex-col items-center gap-1 py-3 text-sm"
+                      >
+                        <span className="text-base font-bold">{a.label}</span>
+                        <span className="text-xs font-normal opacity-80">{a.store}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
         </div>
 
-        <div ref={pcEnd} className="h-px" aria-hidden="true" />
+        <div ref={giftsEnd} className="h-px" aria-hidden="true" />
 
         {/* Ways to help */}
-        <section aria-label="Ways to help" className="fade-up mt-12 grid gap-3 sm:grid-cols-3">
+        <section aria-label="Ways to help" className="fade-up mt-16 grid gap-3 sm:grid-cols-2">
           {[
-            { n: "1", t: "Help pay off the loan", d: "Any amount is appreciated", href: "#pc", primary: true },
-            { n: "2", t: "Gift Cards", d: "Discord Nitro & Roblox", href: "#gifts" },
-            { n: "3", t: "Everything else", d: "Already acquired", href: "#setup" },
+            { n: "1", t: "Gift Cards", d: "Most wanted right now", href: "#gifts", primary: true },
+            { n: "2", t: "Help with the PC loan", d: "Any amount is appreciated", href: "#pc" },
           ].map((o) => (
             <a key={o.n} href={o.href} className={`card-soft group flex items-center gap-4 p-5 transition-transform hover:-translate-y-0.5 ${o.primary ? "border-primary/40" : ""}`} style={o.primary ? { boxShadow: "var(--glow)" } : undefined}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${o.primary ? "bg-primary text-primary-foreground" : "border border-border"}`}>{o.n}</span>
@@ -219,38 +205,34 @@ function Index() {
           ))}
         </section>
 
-        {/* Gift Cards - moved up */}
-        <section id="gifts" className="fade-up mt-20 scroll-mt-20">
-          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Also very welcome</p>
-              <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Gift Cards</h2>
+        {/* PC Loan section - secondary */}
+        <section id="pc" className="fade-up mt-24 scroll-mt-24">
+          <div className="card-soft p-6 sm:p-10">
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Also appreciated</p>
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="text-2xl font-bold sm:text-3xl">CyberPowerPC Gamer Xtreme</h2>
+              <span className="text-xl font-bold text-muted-foreground">On Loan</span>
             </div>
-          </div>
-          <p className="mt-4 text-muted-foreground">
-            Since the PC is already purchased, gift cards are now one of the most helpful things you can send.
-          </p>
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {["Core Ultra 5 225F", "RTX 5060 8GB", "32GB DDR5", "1TB SSD", "Windows 11", "Wi‑Fi 6"].map((s) => (
+                <li key={s} className="rounded-xl border border-border bg-secondary/40 backdrop-blur px-4 py-3 text-sm font-medium">{s}</li>
+              ))}
+            </ul>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {GIFTCARDS.map((c) => (
-              <div key={c.id} id={c.id} className="card-soft scroll-mt-24 p-6">
-                <h3 className="text-lg font-semibold">{c.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Digital gift card · tap an amount to open its store page</p>
-                <div className="mt-5 grid gap-2" style={{ gridTemplateColumns: `repeat(${c.amounts.length}, minmax(0, 1fr))` }}>
-                  {c.amounts.map((a) => (
-                    <a key={a.label + a.store} href={a.href} target="_blank" rel="noopener noreferrer" className="btn-ghost flex flex-col items-center gap-1 py-3 text-sm">
-                      <span className="text-base font-bold">{a.label}</span>
-                      <span className="text-xs font-normal text-muted-foreground">{a.store}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
+            <div className="mt-8 rounded-lg border border-border px-6 py-4 text-center text-lg font-semibold text-muted-foreground">
+              Purchased on a loan ✓
+            </div>
+
+            <p className="mt-4 text-sm text-muted-foreground">
+              This is the PC I ended up getting. Any help toward the loan is still appreciated.
+            </p>
           </div>
         </section>
 
         {/* Setup diagram */}
-        <div id="setup" className="scroll-mt-20 mt-24"><Diagram /></div>
+        <div id="setup" className="scroll-mt-20 mt-24">
+          <Diagram />
+        </div>
 
         <AskPc />
 
@@ -259,9 +241,10 @@ function Index() {
         </footer>
       </main>
 
+      {/* Floating reminder - now about Gift Cards */}
       {showReminder && !reminderDismissed && (
         <aside
-          aria-label="PC goal reminder"
+          aria-label="Gift cards reminder"
           className="pc-reminder fixed inset-x-4 bottom-4 z-30 mx-auto max-w-md rounded-2xl border border-border bg-card/50 p-5 backdrop-blur-2xl backdrop-saturate-150 sm:inset-x-6 sm:bottom-6"
           style={{ boxShadow: "var(--glow), 0 24px 60px -20px rgb(0 0 0 / 60%)" }}
         >
@@ -273,43 +256,17 @@ function Index() {
           >
             <X className="size-4" aria-hidden="true" />
           </button>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">PC Loan</p>
-          <p className="mt-2 text-lg font-bold">The PC is already purchased.</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Most Wanted</p>
+          <p className="mt-2 text-lg font-bold">Gift Cards</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            It was bought on a loan. Any help toward paying it off is appreciated.
+            Discord Nitro and Roblox gift cards are currently the most helpful things you can send.
           </p>
           <Button asChild className="mt-4 w-full">
-            <a href="#pc">Back to the PC <ArrowUp aria-hidden="true" /></a>
+            <a href="#gifts">View Gift Cards <ArrowUp aria-hidden="true" /></a>
           </Button>
         </aside>
       )}
     </>
-  );
-}
-
-function Gift({ id, label, name, href, store, note, price, acquired, needed, unavailable }: { id?: string; label: string; name: string; href: string; store: string; note?: string; price?: string; acquired?: boolean; needed?: boolean; unavailable?: boolean }) {
-  const muted = acquired || unavailable;
-  return (
-    <div id={id} className={`${muted ? "card-done" : "card-soft"} flex scroll-mt-24 flex-col p-6 ${needed && !muted ? "border-primary/40" : ""}`} style={needed && !muted ? { boxShadow: "0 0 0 1px color-mix(in oklab, var(--primary) 18%, transparent), 0 18px 40px -24px color-mix(in oklab, var(--primary) 40%, transparent)" } : undefined}>
-      <div className="mb-5">
-        <p className={`text-xs font-semibold uppercase tracking-widest ${needed && !muted ? "text-primary" : "text-muted-foreground"}`}>{label}</p>
-        <h3 className="mt-2 text-lg font-semibold">{name}</h3>
-        {price && <p className="mt-2 text-sm"><span className="text-muted-foreground">Price: </span><span className="font-semibold">{price}</span></p>}
-        {note && <p className="mt-2 text-sm text-muted-foreground italic">{note}</p>}
-      </div>
-      {acquired ? (
-        <div className="mt-auto rounded-lg border border-border px-4 py-3 text-center text-sm font-semibold text-muted-foreground">Already acquired ✓</div>
-      ) : unavailable ? (
-        <div className="mt-auto rounded-lg border border-border px-4 py-3 text-center">
-          <span className="block text-sm font-semibold text-muted-foreground">Currently unavailable</span>
-          <span className="mt-1 block text-xs font-normal text-muted-foreground">This one isn't sold at that link anymore.</span>
-        </div>
-      ) : (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={`${needed ? "btn-primary" : "btn-ghost"} mt-auto px-4 py-3 text-sm`}>
-          Buy on {store} →
-        </a>
-      )}
-    </div>
   );
 }
 
@@ -325,7 +282,7 @@ function Diagram() {
     className: "part",
   });
   return (
-    <section className="fade-up mt-20">
+    <section className="fade-up">
       <h2 className="text-2xl font-bold sm:text-3xl">The full setup</h2>
       <p className="mt-2 text-muted-foreground">Hover or tap any item to see details.</p>
       <div className="mt-8 grid items-center gap-6 md:grid-cols-[1fr_320px]">
@@ -352,17 +309,9 @@ function Diagram() {
         <div key={part.id} className="card-soft fade-up p-6" style={{ boxShadow: "var(--glow)" }}>
           <h3 className="text-lg font-semibold text-primary">{part.name}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{part.desc}</p>
-          {!part.acquired && <p className="mt-4 text-sm"><span className="text-muted-foreground">Price: </span><span className="font-semibold">{part.price}</span></p>}
-          {part.acquired ? (
-            <div className="mt-5 rounded-lg border border-border px-4 py-2.5 text-center text-sm font-semibold text-muted-foreground">
-              {part.id === "pc" ? "Purchased on a loan ✓" : "Already acquired ✓"}
-            </div>
-          ) : (
-            <a href={part.href} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5 w-full px-4 py-2.5 text-sm">
-              Buy on {part.store} →
-            </a>
-          )}
-          {!part.acquired && <a href={part.anchor} className="btn-ghost mt-2 w-full px-4 py-2 text-sm">Jump to card ↓</a>}
+          <div className="mt-5 rounded-lg border border-border px-4 py-2.5 text-center text-sm font-semibold text-muted-foreground">
+            {part.id === "pc" ? "Purchased on a loan ✓" : "Already acquired ✓"}
+          </div>
         </div>
       </div>
     </section>
