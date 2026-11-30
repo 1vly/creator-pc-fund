@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
-import { ArrowUp, Users, X, MessageCircleQuestion, Send, Square } from "lucide-react";
+import { ArrowUp, X, MessageCircleQuestion, Send, Square } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { POOLING_EXAMPLES } from "@/lib/pc-pooling";
 
 const NEWEGG =
   "https://www.newegg.com/hzg-gaming-desktop-pcs-amd-radeon-rx-7600-amd-ryzen-5-5600-16gb-ddr4-1tb-nvme-ssd-m500/p/3D5-006P-00033";
@@ -21,10 +20,10 @@ const ROBLOX = "https://www.roblox.com/giftcards";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Help Me Build a Better YouTube PC" },
-      { name: "description", content: "Help pay off the PC loan so I can make better YouTube videos — contributors get paid back over time." },
-      { property: "og:title", content: "Help Me Build a Better YouTube PC" },
-      { property: "og:description", content: "Help pay off the PC loan so I can make better YouTube videos — contributors get paid back over time." },
+      { title: "Help Me With My YouTube PC" },
+      { name: "description", content: "The PC is already purchased on a loan. Any help toward paying it off is appreciated." },
+      { property: "og:title", content: "Help Me With My YouTube PC" },
+      { property: "og:description", content: "The PC is already purchased on a loan. Any help toward paying it off is appreciated." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -143,14 +142,13 @@ function Index() {
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 text-sm">
           <span className="font-display font-bold tracking-tight">PC Fund</span>
           <div className="flex items-center gap-4 text-muted-foreground">
-            <a href="#payback" className="hidden hover:text-foreground sm:inline">Payback</a>
-            <a href="#needed" className="hidden hover:text-foreground sm:inline">Monitor</a>
+            <a href="#gifts" className="hidden hover:text-foreground sm:inline">Gift Cards</a>
             <a href="#ask" className="hidden hover:text-foreground sm:inline">Ask</a>
-            <a href="#gifts" className="hidden hover:text-foreground sm:inline">Gifts</a>
             <a href="#pc" className="btn-primary px-3 py-1.5 text-xs">Help with the Loan</a>
           </div>
         </nav>
       </header>
+
       <main className="mx-auto max-w-6xl px-5 pt-10 pb-32 sm:pt-16 sm:pb-36">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-12">
           <section className="lg:sticky lg:top-24">
@@ -158,10 +156,14 @@ function Index() {
             <h1 className="fade-up mt-3 text-4xl font-bold tracking-tight sm:text-6xl">Let’s get to the point.</h1>
             <p className="fade-up-1 mt-5 text-lg leading-relaxed text-muted-foreground">
               I needed a better PC so I can make better videos for YouTube and finally get monetized. 
-              The PC has already been purchased on a loan. Helping pay off the loan is just as valuable as contributing toward the PC itself.
+              The PC has already been purchased on a loan. Any help toward paying it off is genuinely appreciated.
             </p>
             <ol className="fade-up-2 mt-8 space-y-3 text-sm">
-              {["Help pay off the PC loan", "I record & upload better videos", "Everyone who helped gets paid back over time"].map((t, i) => (
+              {[
+                "Help pay off the PC loan",
+                "I record & upload better videos",
+                "The channel grows from here"
+              ].map((t, i) => (
                 <li key={t} className="flex items-center gap-3">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-xs font-bold">{i + 1}</span>
                   <span className="text-muted-foreground">{t}</span>
@@ -192,18 +194,19 @@ function Index() {
 
             <div className="mt-6 rounded-2xl border border-border bg-secondary/40 p-4 text-sm leading-relaxed text-muted-foreground">
               <span className="font-semibold text-foreground">Important: </span>
-              The PC was bought on a loan. Helping pay it off is just as meaningful as contributing toward the PC before it was purchased. Everyone who helps will still be paid back over time.
+              The PC was bought on a loan. Helping pay it off is just as meaningful as contributing toward the PC before it was purchased. Any amount helps.
             </div>
           </section>
         </div>
 
         <div ref={pcEnd} className="h-px" aria-hidden="true" />
 
+        {/* Ways to help */}
         <section aria-label="Ways to help" className="fade-up mt-12 grid gap-3 sm:grid-cols-3">
           {[
-            { n: "1", t: "Help pay off the loan", d: "Just as valuable as before", href: "#pc", primary: true },
-            { n: "2", t: "Monitor", d: "Already acquired", href: "#needed" },
-            { n: "3", t: "Peripherals", d: "Already acquired", href: "#extras" },
+            { n: "1", t: "Help pay off the loan", d: "Any amount is appreciated", href: "#pc", primary: true },
+            { n: "2", t: "Gift Cards", d: "Discord Nitro & Roblox", href: "#gifts" },
+            { n: "3", t: "Everything else", d: "Already acquired", href: "#setup" },
           ].map((o) => (
             <a key={o.n} href={o.href} className={`card-soft group flex items-center gap-4 p-5 transition-transform hover:-translate-y-0.5 ${o.primary ? "border-primary/40" : ""}`} style={o.primary ? { boxShadow: "var(--glow)" } : undefined}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${o.primary ? "bg-primary text-primary-foreground" : "border border-border"}`}>{o.n}</span>
@@ -216,38 +219,19 @@ function Index() {
           ))}
         </section>
 
-        <Payback />
+        {/* Gift Cards - moved up */}
+        <section id="gifts" className="fade-up mt-20 scroll-mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Also very welcome</p>
+              <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Gift Cards</h2>
+            </div>
+          </div>
+          <p className="mt-4 text-muted-foreground">
+            Since the PC is already purchased, gift cards are now one of the most helpful things you can send.
+          </p>
 
-        <section id="needed" className="fade-up mt-24 scroll-mt-24">
-          <SectionHead eyebrow="Step 2" title="The monitor" sub="Already acquired." />
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <Gift id="gift-monitor" label="Recommended" name="Recommended monitor" href={MON} store="Amazon" needed acquired />
-            <Gift label="Budget pick" name="Cheaper monitor" href={MON_CHEAP} store="Amazon" note="It is cheaper, but not as easy on my eyes." unavailable />
-          </div>
-        </section>
-
-        <section id="extras" className="fade-up mt-24 scroll-mt-24">
-          <SectionHead eyebrow="Step 3" title="Peripherals" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <Gift id="gift-mouse" label="Mouse" name="Logitech LIGHTSPEED Wireless Gaming Mouse" href={MOUSE} store="Amazon" price="$30" acquired />
-            <Gift id="gift-keyboard" label="Keyboard" name="SteelSeries Apex 3 TKL RGB" href={KB} store="Walmart" acquired />
-          </div>
-        </section>
-
-        <div id="setup" className="scroll-mt-20"><Diagram /></div>
-
-        <AskPc />
-
-        <section id="gifts" className="fade-up mt-24 scroll-mt-20">
-          <Warn strong>
-            <p className="font-semibold text-foreground">Helping pay off the loan is still the most useful thing.</p>
-            <p className="mt-1">Gift cards are appreciated, but money toward the loan helps the most.</p>
-          </Warn>
-          <div className="mt-10 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
-            <h2 className="text-2xl font-bold sm:text-3xl">Want to help with something smaller?</h2>
-            <span className="text-sm text-muted-foreground">Gift cards</span>
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {GIFTCARDS.map((c) => (
               <div key={c.id} id={c.id} className="card-soft scroll-mt-24 p-6">
                 <h3 className="text-lg font-semibold">{c.name}</h3>
@@ -264,6 +248,11 @@ function Index() {
             ))}
           </div>
         </section>
+
+        {/* Setup diagram */}
+        <div id="setup" className="scroll-mt-20 mt-24"><Diagram /></div>
+
+        <AskPc />
 
         <footer className="mt-24 border-t border-border pt-8 text-center text-sm text-muted-foreground">
           Thank you for reading — every bit of help counts.
@@ -287,7 +276,7 @@ function Index() {
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">PC Loan</p>
           <p className="mt-2 text-lg font-bold">The PC is already purchased.</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            It was bought on a loan. Helping pay it off is still just as valuable.
+            It was bought on a loan. Any help toward paying it off is appreciated.
           </p>
           <Button asChild className="mt-4 w-full">
             <a href="#pc">Back to the PC <ArrowUp aria-hidden="true" /></a>
@@ -390,35 +379,6 @@ function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; 
   );
 }
 
-const PAYBACK_STEPS = [
-  { t: "You help with the loan", d: "Any amount you contribute goes toward paying off the PC. It’s just as valuable as contributing before it was purchased." },
-  { t: "I start creating", d: "The PC lets me record, stream, and edit better videos consistently." },
-  { t: "Paybacks start early", d: "I begin paying people back in small amounts over time — even before I’m fully monetized." },
-  { t: "It grows with the channel", d: "As the channel earns more, paybacks get bigger and faster until everyone is covered." },
-];
-
-function Payback() {
-  return (
-    <section id="payback" className="fade-up mt-24 scroll-mt-24">
-      <SectionHead 
-        eyebrow="How you get paid back" 
-        title="Helping still matters." 
-        sub="Even though the PC is already purchased, money toward the loan is just as valuable. Everyone who contributes will still be paid back as the channel grows." 
-      />
-      <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {PAYBACK_STEPS.map((s, i) => (
-          <li key={s.t} className="card-soft p-6">
-            <span className="text-sm font-semibold text-muted-foreground">0{i + 1}</span>
-            <h3 className="mt-3 font-semibold">{s.t}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
-          </li>
-        ))}
-      </ol>
-      <p className="mt-4 text-xs text-muted-foreground">Gift cards are appreciated, but money toward the loan helps the most.</p>
-    </section>
-  );
-}
-
 const SUGGESTED = ["Is the RTX 5060 good for streaming?", "Why does 32GB RAM matter for editing?", "Can this PC stream and record at once?"];
 
 function AskPc() {
@@ -480,90 +440,6 @@ function AskPc() {
         )}
         <p className="mt-5 text-xs text-muted-foreground">AI answers can be wrong — check the store page for exact specs.</p>
       </div>
-    </section>
-  );
-}
-
-function Bolded({ text }: { text: string }) {
-  return <>{text.split("**").map((t, i) => (i % 2 ? <strong key={i} className="font-semibold text-foreground">{t}</strong> : <span key={i}>{t}</span>))}</>;
-}
-
-const BUDGETS = [10, 30, 50, 100];
-const GOALS = ["Whatever helps most", "The PC", "The monitor", "Something small"];
-
-// Temporarily hidden until the creator asks to bring it back.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function BudgetHelper() {
-  const [budget, setBudget] = useState("30");
-  const [goal, setGoal] = useState<string>(GOALS[0] ?? "Whatever helps most");
-  const [answer, setAnswer] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  const ctrl = useRef<AbortController | null>(null);
-
-  async function run() {
-    const n = Number(budget);
-    if (!Number.isFinite(n) || n < 1 || n > 5000) { setError("Enter a budget between $1 and $5,000."); return; }
-    if (busy) return;
-    setBusy(true); setAnswer(""); setError("");
-    const ac = new AbortController(); ctrl.current = ac;
-    try {
-      const res = await fetch("/api/recommend", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ budget: n, goal: goal.slice(0, 300) }), signal: ac.signal });
-      if (!res.ok || !res.body) {
-        const j = (await res.json().catch(() => ({}))) as { error?: string };
-        setError(j.error ?? "Something went wrong."); return;
-      }
-      const reader = res.body.getReader(); const dec = new TextDecoder(); let text = "";
-      for (;;) {
-        const { done, value } = await reader.read(); if (done) break;
-        text += dec.decode(value, { stream: true });
-        const i = text.indexOf("\u0000");
-        if (i >= 0) { setAnswer(text.slice(0, i)); setError(text.slice(i + 1)); } else setAnswer(text);
-      }
-    } catch (e) {
-      if ((e as Error).name !== "AbortError") setError("Couldn’t reach the helper. Try again.");
-    } finally { setBusy(false); ctrl.current = null; }
-  }
-
-  return (
-    <section id="match" className="fade-up mt-24 scroll-mt-24">
-      <SectionHead eyebrow="Find your best fit" title="What can you put in?" sub="Share your budget and what you'd like to support — the AI helper picks the most useful option for you." />
-      <form className="card-soft mt-8 p-5 sm:p-8" onSubmit={(e) => { e.preventDefault(); run(); }}>
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Your budget</p>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          {BUDGETS.map((b) => (
-            <button key={b} type="button" onClick={() => setBudget(String(b))} aria-pressed={budget === String(b)}
-              className={`btn-ghost px-4 py-2 text-sm ${budget === String(b) ? "border-primary bg-accent" : ""}`}>${b}</button>
-          ))}
-          <label className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 text-sm focus-within:border-primary">
-            <span className="text-muted-foreground">$</span>
-            <input type="number" min={1} max={5000} inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} aria-label="Custom budget in dollars" className="w-20 bg-transparent outline-none" />
-          </label>
-        </div>
-        <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground">I'd like to support</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {GOALS.map((g) => (
-            <button key={g} type="button" onClick={() => setGoal(g)} aria-pressed={goal === g}
-              className={`btn-ghost px-4 py-2 text-sm ${goal === g ? "border-primary bg-accent" : ""}`}>{g}</button>
-          ))}
-        </div>
-        <div className="mt-6 flex gap-2">
-          {busy ? (
-            <Button type="button" variant="secondary" onClick={() => ctrl.current?.abort()}><Square /> Stop</Button>
-          ) : (
-            <Button type="submit">Get my recommendation</Button>
-          )}
-        </div>
-        {(answer || busy || error) && (
-          <div className="mt-6 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground" aria-live="polite">
-            {answer && <p className="whitespace-pre-wrap"><Bolded text={answer} /></p>}
-            {busy && !answer && <p className="animate-pulse">Finding the best fit…</p>}
-            {error && <p className="mt-2 text-destructive">{error}</p>}
-            {answer && !busy && <a href="#pc" className="btn-ghost mt-4 px-4 py-2 text-sm">See the PC ↑</a>}
-          </div>
-        )}
-        <p className="mt-5 text-xs text-muted-foreground">Suggestions only — AI can be wrong. Only money toward the loan counts for payback.</p>
-      </form>
     </section>
   );
 }
